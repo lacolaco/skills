@@ -27,7 +27,7 @@ Other agents: see the [README](../../README.md#installation).
 
 **Why does it change the association that `--migrate=prettier` wrote?**
 
-The Prettier config that Angular CLI generates formats every `*.html` file as Angular. `--migrate=prettier` copies that as an `angular-html` association on `*.html`, which also catches `src/index.html` and any static HTML page. The skill's script narrows it to the template folders in `angular.json`: `<sourceRoot>/app` for applications and `<sourceRoot>/lib` for libraries.
+The Prettier config that Angular CLI generates formats every `*.html` file as Angular. `--migrate=prettier` copies that as an `angular-html` association on `*.html`, which also catches `src/index.html` and any static HTML page. The skill's script narrows it to the template folders of the projects in `angular.json`: the `app` folder of each application and the `lib` folder of each library.
 
 **Why does oxfmt leave my templates unformatted without the association?**
 

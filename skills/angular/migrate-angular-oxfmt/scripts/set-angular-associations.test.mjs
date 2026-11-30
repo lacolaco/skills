@@ -42,11 +42,13 @@ test("workspace with an application and a library; keeps other associations; rer
     "angular.json": {
       projects: {
         shop: { projectType: "application", root: "projects/shop", sourceRoot: "projects/shop/src" },
-        ui: { projectType: "library", root: "projects/ui", sourceRoot: "projects/ui/src" },
+        ui: { projectType: "library", root: "projects/ui", sourceRoot: "projects/ui" },
       },
     },
     ".oxfmtrc.json": { associations: [{ files: ["*.wxml"], language: "html" }] },
+    "projects/shop/src/app/shop.html": "",
     "projects/shop/src/static/terms.html": "",
+    "projects/ui/src/lib/ui.html": "",
   });
   run(dir);
   const { out, config } = run(dir);

@@ -33,19 +33,19 @@ npx oxfmt --migrate=prettier   # without a Prettier config: npx oxfmt --init
 - `prettier-plugin-tailwindcss` options into `sortTailwindcss`;
 - an `overrides` entry with `parser: angular` into an `associations` entry with `language: angular-html`.
 
-Read the "Please review" lines it prints and resolve each one.
+It also sets `sortPackageJson: false`, which keeps `package.json` key order as Prettier did. Resolve each "Please review" line it prints, if any.
 
 ## 3. Associate the Angular templates
 
 oxfmt formats a file as an Angular template only when it is named `*.component.html` or matched by an `angular-html` association. Angular CLI 20 and later names templates `foo.html`, which oxfmt otherwise formats as plain HTML, leaving control flow blocks and `{{ }}` as written. `oxfmt --init` adds no association, and the one `--migrate=prettier` copies from the CLI's Prettier config (`*.html`) also catches `src/index.html` and any static HTML.
 
-Run [scripts/set-angular-associations.mjs](./scripts/set-angular-associations.mjs) from the workspace root:
+With `.oxfmtrc.json` in place, run [scripts/set-angular-associations.mjs](./scripts/set-angular-associations.mjs), in the folder of this `SKILL.md`, from the workspace root:
 
 ```sh
-node <this-skill>/scripts/set-angular-associations.mjs .
+node <folder of this SKILL.md>/scripts/set-angular-associations.mjs .
 ```
 
-It reads `angular.json` and sets one `angular-html` association to `<sourceRoot>/app/**/*.html` for each application and `<sourceRoot>/lib/**/*.html` for each library, replacing any existing `angular-html` entry. It lists `.html` files under a `sourceRoot` that the globs miss. Add the ones that are Angular templates to `files`.
+It reads `angular.json` and sets one `angular-html` association to the `app` folder of each application and the `lib` folder of each library (under `sourceRoot`, or `sourceRoot/src` for a CLI 22 library), replacing any existing `angular-html` entry. It lists `.html` files under a `sourceRoot` that the globs miss. Add the ones that are Angular templates to `files`.
 
 ## 4. Remove Prettier
 
@@ -58,7 +58,7 @@ It reads `angular.json` and sets one `angular-html` association to `<sourceRoot>
 
 1. Commit the migration before formatting, so the formatting diff stands alone.
 2. Run `npx oxfmt`, then `npx oxfmt --check`.
-3. Read the diff. With the same options, oxfmt matches Prettier on control flow, bindings, pipes, `@defer`, `@let` and structural directives. Expect changes from options that did not carry over, and in ICU messages inside elements, which oxfmt keeps on one line.
-4. Run `ng build` and `ng test`.
+3. Read the diff. In a workspace Prettier already kept formatted, the diff should be small. With the same options, oxfmt matches Prettier on control flow, bindings, pipes, `@defer`, `@let` and structural directives. Expect changes from options that did not carry over, and in ICU messages inside elements, which oxfmt keeps on one line. JSON, TypeScript and CSS files Prettier never formatted are formatted now too.
+4. Run `ng build` and `ng test --watch=false` (`ng build <project>` for each project when the workspace has no default project).
 
 Inline templates (`template:` in `@Component`) are formatted as Angular templates by default, as Prettier did. `embeddedLanguageFormatting: "off"` stops that: inline templates are left as written, and in template files the HTML is laid out but binding and interpolation expressions are not.
