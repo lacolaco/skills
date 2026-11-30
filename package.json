@@ -1,0 +1,19 @@
+{
+  "name": "lacolaco-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "lacolaco's agent skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lacolaco/skills"
+  },
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "test": "node --test \"skills/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

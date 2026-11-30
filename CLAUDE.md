@@ -1,0 +1,24 @@
+Skills are organized into bucket folders under `skills/`:
+
+- `engineering/`: code work
+- `misc/`: kept around but not promoted
+- `in-progress/`: public on purpose, feedback wanted, not shipped in the plugin
+- `deprecated/`: no longer used
+
+Create a bucket folder only when its first skill arrives.
+
+Every skill in `engineering/` (the **promoted** bucket) must have an entry in the top-level `README.md`, an entry in `.claude-plugin/plugin.json`'s `skills` array, and a human-facing docs page at `docs/<bucket>/<skill-name>.md` with the sections **What it does**, **When to reach for it**, **Common questions** and **It's working if**. Skills in other buckets appear in none of them.
+
+Each skill entry in the top-level `README.md` and in its bucket `README.md` links the skill name to its `SKILL.md`. Bucket `README.md`s list every skill in the bucket with a one-line description.
+
+Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). Run `claude plugin validate .` after touching `.claude-plugin/`. Its one expected warning is the root `CLAUDE.md`, which is for contributors, not plugin context. Bump `version` in `package.json` and `.claude-plugin/plugin.json` together on every release.
+
+Every `SKILL.md` is either user-invoked or model-invoked. See [.agents/invocation.md](./.agents/invocation.md).
+
+A skill's deterministic steps live in scripts beside it (`skills/<bucket>/<skill>/scripts/`), each with a `*.test.mjs` run by `npm test`. `npm run check-frontmatter` and `npm test` run in CI.
+
+Before writing a claim about a tool's behaviour into a skill, run the tool and check it. Name the tool version the skill was verified against.
+
+No em-dashes anywhere in this repo's prose. Rewrite the sentence with a comma, colon, period or parentheses instead.
+
+All prose and code in this repo is in English.

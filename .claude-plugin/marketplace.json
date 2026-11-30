@@ -1,0 +1,17 @@
+{
+  "name": "lacolaco",
+  "owner": {
+    "name": "lacolaco",
+    "url": "https://github.com/lacolaco"
+  },
+  "description": "lacolaco's agent skills, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "lacolaco-skills",
+      "source": "./",
+      "description": "lacolaco's agent skills for Angular and web development.",
+      "category": "engineering",
+      "keywords": ["angular", "oxfmt", "skills"]
+    }
+  ]
+}
