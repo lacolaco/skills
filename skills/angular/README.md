@@ -1,6 +1,6 @@
-# Engineering
+# Angular
 
-Skills for code work.
+Skills for Angular development.
 
 ## Model-invoked
 

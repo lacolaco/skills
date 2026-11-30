@@ -10,7 +10,7 @@
       "name": "lacolaco-skills",
       "source": "./",
       "description": "lacolaco's agent skills for Angular and web development.",
-      "category": "engineering",
+      "category": "development",
       "keywords": ["angular", "oxfmt", "skills"]
     }
   ]

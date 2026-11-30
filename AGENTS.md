@@ -1,13 +1,13 @@
 Skills are organized into bucket folders under `skills/`:
 
-- `engineering/`: code work
+- `angular/`: Angular development
 - `misc/`: kept around but not promoted
 - `in-progress/`: public on purpose, feedback wanted, not shipped in the plugin
 - `deprecated/`: no longer used
 
 Create a bucket folder only when its first skill arrives.
 
-Every skill in `engineering/` (the **promoted** bucket) must have an entry in the top-level `README.md`, an entry in `.claude-plugin/plugin.json`'s `skills` array, and a human-facing docs page at `docs/<bucket>/<skill-name>.md` with the sections **What it does**, **When to reach for it**, **Common questions** and **It's working if**. Skills in other buckets appear in none of them.
+Every skill in a topic bucket such as `angular/` (the **promoted** buckets) must have an entry in the top-level `README.md`, an entry in `.claude-plugin/plugin.json`'s `skills` array, and a human-facing docs page at `docs/<bucket>/<skill-name>.md` with the sections **What it does**, **When to reach for it**, **Common questions** and **It's working if**. Skills in `misc/`, `in-progress/` and `deprecated/` appear in none of them.
 
 Each skill entry in the top-level `README.md` and in its bucket `README.md` links the skill name to its `SKILL.md`. Bucket `README.md`s list every skill in the bucket with a one-line description.
 

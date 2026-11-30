@@ -49,11 +49,11 @@ Update with `npx skills update`.
 
 </details>
 
-## Engineering
+## Angular
 
 ### Model-invoked
 
-- **[migrate-angular-oxfmt](./skills/engineering/migrate-angular-oxfmt/SKILL.md)**: Migrate an Angular CLI workspace from Prettier to oxfmt, including Angular template formatting.
+- **[migrate-angular-oxfmt](./skills/angular/migrate-angular-oxfmt/SKILL.md)**: Migrate an Angular CLI workspace from Prettier to oxfmt, including Angular template formatting.
 
 ## License
 

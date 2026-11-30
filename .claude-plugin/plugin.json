@@ -9,5 +9,5 @@
   "repository": "https://github.com/lacolaco/skills",
   "license": "MIT",
   "keywords": ["angular", "oxfmt", "skills"],
-  "skills": ["./skills/engineering/migrate-angular-oxfmt"]
+  "skills": ["./skills/angular/migrate-angular-oxfmt"]
 }
