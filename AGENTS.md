@@ -15,7 +15,7 @@ Install commands are copied verbatim from [.agents/install-block.md](./.agents/i
 
 Every `SKILL.md` is either user-invoked or model-invoked. See [.agents/invocation.md](./.agents/invocation.md).
 
-A skill's deterministic steps live in scripts beside it (`skills/<bucket>/<skill>/scripts/`), each with a `*.test.mjs` run by `npm test`. `npm run check-frontmatter` and `npm test` run in CI.
+A skill's deterministic steps live in scripts beside it (`skills/<bucket>/<skill>/scripts/`), each with a `*.test.mjs` run by `npm test`. `npm run check-frontmatter`, `npm run check-install-blocks` and `npm test` run in CI.
 
 Before writing a claim about a tool's behaviour into a skill, run the tool and check it. Name the tool version the skill was verified against.
 

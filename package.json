@@ -11,7 +11,8 @@
   "type": "module",
   "scripts": {
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
-    "test": "node --test \"skills/**/*.test.mjs\""
+    "test": "node --test \"skills/**/*.test.mjs\"",
+    "check-install-blocks": "node scripts/check-install-blocks.mjs"
   },
   "devDependencies": {
     "yaml": "^2.9.1"

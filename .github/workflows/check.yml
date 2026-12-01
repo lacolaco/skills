@@ -18,4 +18,5 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run check-frontmatter
+      - run: npm run check-install-blocks
       - run: npm test
