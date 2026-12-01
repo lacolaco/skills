@@ -17,11 +17,10 @@ Type `/migrate-angular-oxfmt`, or the agent reaches for it when you ask to switc
 ## Install
 
 ```bash
-claude plugin marketplace add lacolaco/skills
-claude plugin install lacolaco-skills@lacolaco
+npx skills add lacolaco/skills --skill migrate-angular-oxfmt
 ```
 
-Other agents: see the [README](../../README.md#installation).
+Update with `npx skills update`. To install every skill, see the [README](../../README.md#installation).
 
 ## Common questions
 
