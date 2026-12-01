@@ -37,7 +37,7 @@ It also sets `sortPackageJson: false`, which keeps `package.json` key order as P
 
 ## 3. Associate the Angular templates
 
-oxfmt formats a file as an Angular template only when it is named `*.component.html` or matched by an `angular-html` association. Angular CLI 20 and later names templates `foo.html`, which oxfmt otherwise formats as plain HTML, leaving control flow blocks and `{{ }}` as written. `oxfmt --init` adds no association, and the one `--migrate=prettier` copies from the CLI's Prettier config (`*.html`) also catches `src/index.html` and any static HTML.
+oxfmt formats a file as an Angular template only when it is named `*.component.html` or matched by an `angular-html` association. Angular CLI 20 and later names templates `foo.html`, which oxfmt otherwise formats as plain HTML: it wraps `@let` and control flow blocks as text, and fails on binding names that are not HTML attribute names (`[class.bg-red-500/10]`). `oxfmt --init` adds no association, and the one `--migrate=prettier` copies from the CLI's Prettier config (`*.html`) also catches `src/index.html` and any static HTML.
 
 With `.oxfmtrc.json` in place, run [scripts/set-angular-associations.mjs](./scripts/set-angular-associations.mjs), in the folder of this `SKILL.md`, from the workspace root:
 
@@ -58,7 +58,7 @@ It reads `angular.json` and sets one `angular-html` association to the `app` fol
 
 1. Commit the migration before formatting, so the formatting diff stands alone.
 2. Run `npx oxfmt`, then `npx oxfmt --check`.
-3. Read the diff. In a workspace Prettier already kept formatted, the diff should be small. With the same options, oxfmt matches Prettier on control flow, bindings, pipes, `@defer`, `@let` and structural directives. Expect changes from options that did not carry over, and in ICU messages inside elements, which oxfmt keeps on one line. JSON, TypeScript and CSS files Prettier never formatted are formatted now too.
+3. Read the diff. In a workspace Prettier already kept formatted, the diff should be small. With the same options, oxfmt matches Prettier on control flow, bindings, pipes, `@let` and structural directives. Expect changes from options that did not carry over, in ICU messages inside elements, which oxfmt keeps on one line, and in a `@defer` whose parameters span lines (an options object), which oxfmt joins onto the `@defer (` line ([oxc-project/oxc#30604](https://github.com/oxc-project/oxc/issues/30604)). JSON, TypeScript and CSS files Prettier never formatted are formatted now too.
 4. Run `ng build` and `ng test --watch=false` (`ng build <project>` for each project when the workspace has no default project).
 
 Inline templates (`template:` in `@Component`) are formatted as Angular templates by default, as Prettier did. `embeddedLanguageFormatting: "off"` stops that: inline templates are left as written, and in template files the HTML is laid out but binding and interpolation expressions are not.
