@@ -22,3 +22,5 @@ Before writing a claim about a tool's behaviour into a skill, run the tool and c
 No em-dashes anywhere in this repo's prose. Rewrite the sentence with a comma, colon, period or parentheses instead.
 
 All prose and code in this repo is in English.
+
+Commit subjects and PR titles follow Conventional Commits (`type(scope): ...`), even though older history does not.
