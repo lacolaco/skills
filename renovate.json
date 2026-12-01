@@ -1,6 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "local>lacolaco/renovate-config"
+  "extends": ["local>lacolaco/renovate-config", "helpers:pinGitHubActionDigests"],
+  "packageRules": [
+    {
+      "description": "Automerge non-major updates once the Check workflow passes",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "automerge": true
+    }
   ]
 }
