@@ -1,6 +1,6 @@
 # The canonical install block
 
-`README.md` and every page under `docs/` copy the install commands from here verbatim. Change them here first, then propagate.
+`README.md` copies the plugin blocks from here verbatim. Every page under `docs/` copies the one-skill block, with `<skill-name>` replaced by that page's skill. Change them here first, then propagate.
 
 Claude Code, Codex and Copilot install from this repo's marketplace (`.claude-plugin/marketplace.json` and `plugin.json`). Those installs pick up a release only when `version` in `plugin.json` changes, so bump it with `package.json` on every release. Every other agent uses skills.sh, which copies files and updates only on `npx skills update`.
 
@@ -46,5 +46,17 @@ npx skills add lacolaco/skills
 ```
 
 Update with `npx skills update`.
+
+</canonical-block>
+
+## One skill (docs pages)
+
+<canonical-block name="one-skill">
+
+```bash
+npx skills add lacolaco/skills --skill <skill-name>
+```
+
+Update with `npx skills update`. To install every skill, see the [README](../../README.md#installation).
 
 </canonical-block>
