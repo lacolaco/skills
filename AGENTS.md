@@ -11,7 +11,7 @@ Every skill in a topic bucket such as `angular/` (the **promoted** buckets) must
 
 Each skill entry in the top-level `README.md` and in its bucket `README.md` links the skill name to its `SKILL.md`. Bucket `README.md`s list every skill in the bucket with a one-line description.
 
-Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md): the plugin blocks into `README.md`, the one-skill block into each docs page, which installs only that skill. Run `claude plugin validate .` after touching `.claude-plugin/`. Its one expected warning is the root `CLAUDE.md`, which is for contributors, not plugin context. Bump `version` in `package.json` and `.claude-plugin/plugin.json` together on every release.
+Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md): the plugin blocks into `README.md`, the one-skill block into each docs page, which installs only that skill. Run `claude plugin validate .` after touching `.claude-plugin/`. Bump `version` in `package.json` and `.claude-plugin/plugin.json` together on every release.
 
 Every `SKILL.md` is either user-invoked or model-invoked. See [.agents/invocation.md](./.agents/invocation.md).
 
