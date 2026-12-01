@@ -31,11 +31,11 @@ The Prettier config that Angular CLI generates formats every `*.html` file as An
 
 **Why does oxfmt leave my templates unformatted without the association?**
 
-oxfmt recognizes Angular templates by the name `*.component.html`. Angular CLI 20 and later names them `foo.html`, so oxfmt formats them as plain HTML and leaves `@if` blocks and `{{ }}` as written.
+oxfmt recognizes Angular templates by the name `*.component.html`. Angular CLI 20 and later names them `foo.html`, so oxfmt formats them as plain HTML: it wraps `@let` and `@if` blocks as text, and fails on binding names that are not HTML attribute names, such as `[class.bg-red-500/10]`.
 
 **Will my templates change?**
 
-With the same options, oxfmt gives the same output as Prettier for control flow, bindings, pipes, `@defer`, `@let` and structural directives. Differences come from options that did not carry over and from ICU messages inside elements, which oxfmt keeps on one line. When Prettier had no `printWidth`, the migration sets 80 to keep Prettier's default; oxfmt's own default is 100.
+With the same options, oxfmt gives the same output as Prettier for control flow, bindings, pipes, `@let` and structural directives. Differences come from options that did not carry over, from ICU messages inside elements, which oxfmt keeps on one line, and from a `@defer` whose parameters span lines, such as a `viewport` trigger with an options object: oxfmt joins them onto the `@defer (` line ([oxc-project/oxc#30604](https://github.com/oxc-project/oxc/issues/30604)). When Prettier had no `printWidth`, the migration sets 80 to keep Prettier's default; oxfmt's own default is 100.
 
 **Are inline templates formatted?**
 
