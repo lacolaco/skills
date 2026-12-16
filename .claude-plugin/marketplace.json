@@ -11,7 +11,7 @@
       "source": "./",
       "description": "lacolaco's agent skills for Angular and web development.",
       "category": "development",
-      "keywords": ["angular", "oxfmt", "skills"]
+      "keywords": ["angular", "oxfmt", "signal-forms", "ui-patterns", "skills"]
     }
   ]
 }
