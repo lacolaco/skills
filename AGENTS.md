@@ -15,7 +15,7 @@ Install commands are copied verbatim from [.agents/install-block.md](./.agents/i
 
 Every `SKILL.md` is either user-invoked or model-invoked. See [.agents/invocation.md](./.agents/invocation.md).
 
-A skill's deterministic steps live in scripts beside it (`skills/<bucket>/<skill>/scripts/`), each with a `*.test.mjs` run by `pnpm test`. `pnpm run check-frontmatter` and `pnpm test` run in CI. The package manager is pnpm, pinned by `packageManager` in `package.json`.
+A skill's deterministic steps live in scripts beside it (`skills/<bucket>/<skill>/scripts/`), each with a `*.test.mjs` run by `pnpm test`. A skill generated from upstream data has its build in `tools/<skill>/`, outside the installed directory, with its own `AGENTS.md`; `upstream/` holds the submodules those builds read. `pnpm run check-frontmatter`, `pnpm run typecheck` and `pnpm test` run in CI. The package manager is pnpm, pinned by `packageManager` in `package.json`.
 
 Before writing a claim about a tool's behaviour into a skill, run the tool and check it. Name the tool version the skill was verified against.
 
