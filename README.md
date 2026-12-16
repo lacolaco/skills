@@ -2,7 +2,7 @@
 
 My agent skills for Angular and web development.
 
-Each skill is a `SKILL.md` with the scripts it runs beside it. They work with any agent that reads Agent Skills.
+Each skill is a `SKILL.md` with the scripts it runs beside it. `angular-update-guide` was previously published from `lacolaco/angular-skills`, now archived. They work with any agent that reads Agent Skills.
 
 ## Installation
 
@@ -54,8 +54,11 @@ Update with `npx skills update`.
 ### Model-invoked
 
 - **[angular-ui-patterns](./skills/angular/angular-ui-patterns/SKILL.md)**: Reference Angular components, bound to Signal Forms, for UI patterns HTML has no element for. First pattern: SegmentedControl.
+- **[angular-update-guide](./skills/angular/angular-update-guide/SKILL.md)**: Breaking changes and migration items for every Angular major-to-major step from v6 to v22, generated from the official Angular Update Guide. Unofficial.
 - **[migrate-angular-oxfmt](./skills/angular/migrate-angular-oxfmt/SKILL.md)**: Migrate an Angular CLI workspace from Prettier to oxfmt, including Angular template formatting.
 
 ## License
 
 MIT
+
+The generated `angular-update-guide` references derive from [angular/angular](https://github.com/angular/angular), also MIT licensed.

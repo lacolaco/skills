@@ -1,6 +1,6 @@
 {
   "name": "lacolaco-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "lacolaco's agent skills",
   "repository": {
@@ -10,10 +10,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:angular-update-guide": "node tools/angular-update-guide/main.ts",
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
-    "test": "node --test \"skills/**/*.test.mjs\""
+    "test": "node --test \"skills/**/*.test.mjs\" \"tools/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3",
     "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@12.28.0"
