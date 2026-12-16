@@ -58,6 +58,21 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm test
 
+      # Plugin installs update only when the plugin version changes, so a data
+      # change ships as a patch release. The bump starts from main's version
+      # each run, so an open sync PR is rewritten, not bumped twice.
+      - name: Bump patch version
+        if: steps.regen.outputs.changed == 'true'
+        run: |
+          npm version patch --no-git-tag-version
+          node -e '
+            const fs = require("node:fs");
+            const file = ".claude-plugin/plugin.json";
+            const version = require("./package.json").version;
+            const text = fs.readFileSync(file, "utf8");
+            fs.writeFileSync(file, text.replace(/"version": "[^"]+"/, `"version": "${version}"`));
+          '
+
       - name: Read upstream commit
         if: steps.regen.outputs.changed == 'true'
         id: source
@@ -79,3 +94,5 @@ jobs:
           add-paths: |
             skills/angular/angular-update-guide/
             upstream/
+            package.json
+            .claude-plugin/plugin.json

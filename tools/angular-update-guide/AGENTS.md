@@ -22,7 +22,7 @@ The build is deterministic: a second run leaves `git status` clean. That is the 
 - `upstream/angular` is a submodule pinned to an `angular/angular` commit, sparse-checked-out to `adev/src/app/features/update`. The pin records which upstream revision the output came from. Put it back if you move it while working.
 - `main.ts` reads `recommendations.ts` and `update.component.ts` as text. `extract.ts` walks their AST with the TypeScript compiler API, without executing or type-checking them. Validation is deliberately brittle: an unknown field, a populated dead field (`angularCLI`, `pwa`) or a `level` outside the enum throws, so an upstream shape change fails the build instead of dropping data. `level` is validated but never rendered.
 - `render.ts` sorts each step into `before` / `during` / `after` per major pair with `classify()`, a port of upstream's `showUpdatePath()` without its level and option filter, writes one XML file per pair and patches the `SKILL.md` marker regions.
-- The upstream SHA lives only in `SKILL.md`, so reference files change only when the guide data changes. The daily `sync-angular-update-guide` workflow relies on that to open a PR only when `references/` changes.
+- The upstream SHA lives only in `SKILL.md`, so reference files change only when the guide data changes. The daily `sync-angular-update-guide` workflow relies on that to open a PR only when `references/` changes. That PR also bumps the patch version, because plugin installs update only on a version change.
 
 ## Constraints
 
