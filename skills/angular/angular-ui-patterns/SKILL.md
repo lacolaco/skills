@@ -1,6 +1,6 @@
 ---
 name: angular-ui-patterns
-description: Reference implementations of UI patterns that HTML has no element for, written as Angular components that bind to Signal Forms with `[formField]`. Use when building, reviewing or naming such a control in an Angular project, such as a segmented control (also called a segmented button, toggle button group or button group), or when a custom control must work with `[formField]`.
+description: Reference implementations of UI patterns that HTML has no element for, written as Angular components that bind to Signal Forms with `[formField]`. Use when building, reviewing or naming such a control in an Angular project, such as a segmented control (also called a segmented button, toggle button group or button group).
 ---
 
 # Angular UI patterns

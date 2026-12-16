@@ -8,7 +8,7 @@ Verified with Angular 22.3 and TypeScript 6.0.
 
 ## When to reach for it
 
-The agent reaches for it when you ask for one of its patterns by name or by a synonym, or when a custom control has to work with `[formField]`.
+The agent reaches for it when you ask for one of its patterns by name or by a synonym.
 
 | Your situation | Where to go |
 | --- | --- |
