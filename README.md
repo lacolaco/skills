@@ -53,6 +53,7 @@ Update with `npx skills update`.
 
 ### Model-invoked
 
+- **[angular-ui-patterns](./skills/angular/angular-ui-patterns/SKILL.md)**: Reference Angular components, bound to Signal Forms, for UI patterns HTML has no element for. First pattern: SegmentedControl.
 - **[migrate-angular-oxfmt](./skills/angular/migrate-angular-oxfmt/SKILL.md)**: Migrate an Angular CLI workspace from Prettier to oxfmt, including Angular template formatting.
 
 ## License
