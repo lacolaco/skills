@@ -1,6 +1,6 @@
 {
   "name": "lacolaco-skills",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "lacolaco's agent skills for Angular and web development.",
   "author": {
     "name": "lacolaco",
@@ -9,5 +9,10 @@
   "repository": "https://github.com/lacolaco/skills",
   "license": "MIT",
   "keywords": ["angular", "oxfmt", "signal-forms", "ui-patterns", "update-guide", "skills"],
-  "skills": ["./skills/angular/migrate-angular-oxfmt", "./skills/angular/angular-ui-patterns", "./skills/angular/angular-update-guide"]
+  "skills": [
+    "./skills/angular/angular-component-testing",
+    "./skills/angular/migrate-angular-oxfmt",
+    "./skills/angular/angular-ui-patterns",
+    "./skills/angular/angular-update-guide"
+  ]
 }

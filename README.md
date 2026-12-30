@@ -53,6 +53,7 @@ Update with `npx skills update`.
 
 ### Model-invoked
 
+- **[angular-component-testing](./skills/angular/angular-component-testing/SKILL.md)**: Write and review Angular component and directive tests using `@testing-library/angular/zoneless` and Vitest browser mode on headless Chromium.
 - **[angular-ui-patterns](./skills/angular/angular-ui-patterns/SKILL.md)**: Reference Angular components, bound to Signal Forms, for UI patterns HTML has no element for. First pattern: SegmentedControl.
 - **[angular-update-guide](./skills/angular/angular-update-guide/SKILL.md)**: Breaking changes and migration items for every Angular major-to-major step from v6 to v22, generated from the official Angular Update Guide. Unofficial.
 - **[migrate-angular-oxfmt](./skills/angular/migrate-angular-oxfmt/SKILL.md)**: Migrate an Angular CLI workspace from Prettier to oxfmt, including Angular template formatting.
