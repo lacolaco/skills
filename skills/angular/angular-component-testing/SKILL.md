@@ -44,8 +44,8 @@ Run tests with `ng test --watch=false`.
 ## Component and directive testing rules
 
 - **Import from `@testing-library/angular/zoneless` only.** Never import from `@testing-library/angular` or `@testing-library/angular/zone`.
-- **No `fixture.componentInstance`, `fixture.debugElement`, or `By`.** Assert against the DOM only.
-- **Bind inputs and outputs with Angular's bindings API.** Pass `inputBinding('name', signal)` and `outputBinding('event', vi.fn())` to `render(..., { bindings })`. To update an input, call `.set(...)` on the signal; because zoneless updates flush asynchronously, assert on an existing locator with `await expect.element(locator).toHaveTextContent(...)` or await the new state with `findBy*`.
+- **No `fixture.componentInstance`, `fixture.debugElement`, or `By`.** Assert against the DOM, plus the output spies and `HttpTestingController` requests the test supplies.
+- **Bind inputs and outputs with Angular's bindings API.** Pass `inputBinding('name', signal)` and `outputBinding('event', vi.fn())` to `render(..., { bindings })`. To update an input, call `.set(...)` on the signal; because zoneless updates flush asynchronously, assert on an existing element with `await expect.element(element).toHaveTextContent(...)` or await the new state with `findBy*`.
 - **Interact via `userEvent` from `vitest/browser`.** Pass elements returned by Testing Library queries. Never use `@testing-library/user-event` or `fireEvent`.
 - **Assert via `expect.element(...)` and Vitest built-in matchers.** Await elements that appear asynchronously with `findBy*`. Never use `@testing-library/jest-dom`.
 - **Follow Testing Library query priority:** `ByRole` (with `name`), `ByLabelText`, `ByPlaceholderText`, `ByText`, `ByDisplayValue`, `ByAltText`, `ByTitle`, and `ByTestId` only as a last resort. Never use `container.querySelector` or `fixture.nativeElement.querySelector`.
@@ -146,6 +146,7 @@ import { Dashboard, GreetingService, HeavyChart } from './dashboard';
 
 @Component({
   selector: 'app-heavy-chart',
+  host: { 'data-stub': 'heavy-chart' },
   template: `<p>Stubbed chart</p>`,
 })
 class StubHeavyChart {}
@@ -192,7 +193,7 @@ it('loads users through HttpTestingController', async () => {
 
 ```ts
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/angular/zoneless';
 import { userEvent } from 'vitest/browser';
@@ -219,6 +220,5 @@ it('navigates between routes with RouterTestingHarness', async () => {
   await userEvent.click(screen.getByRole('link', { name: 'View item 42' }));
 
   await expect.element(await screen.findByRole('heading', { name: 'Item 42' })).toBeVisible();
-  expect(TestBed.inject(Router).url).toBe('/items/42');
 });
 ```
